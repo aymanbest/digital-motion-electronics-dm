@@ -1,0 +1,1 @@
+window.DM_DEMO={"id":"electronics-dm","name":"Voltix","niche":{"en":"Electronics & high-tech","fr":"Électronique & high-tech","ar":"الإلكترونيات والتقنية"},"whatsapp":"212644490110","home":"https://www.digital-motion.ma/{lang}/work/#demos"};

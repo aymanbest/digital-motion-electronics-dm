@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Digital Motion demonstration website -->
+    <meta name="robots" content="noindex, nofollow" data-dm-demo>
+    <script src="dm/dm-config.js?v=e681c21d7a"></script>
+    <script src="dm/dm-demo.js?v=e681c21d7a"></script>
+    <link rel="icon" href="dm/favicon.ico" sizes="48x48" data-dm-demo>
+    <link rel="icon" href="dm/icon.png" sizes="192x192" type="image/png" data-dm-demo>
+    <link rel="apple-touch-icon" href="dm/apple-icon.png" sizes="180x180" data-dm-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltix — démo magasin d'électronique · Demo by Digital Motion</title>
+<meta name="claude:search" content="Demo electronics store for a fictional Moroccan retailer called Voltix. Category mega bar, promo banners, category tiles, best-seller products with monthly payment and in-store stock, filters by brand and price, services and a store locator, like a national electronics and appliance chain. Emerald and yellow colours, French copy, prices in dirhams.">
+<style>
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--p:#047857;--p2:#065f46;--a:#facc15;--ink:#15201b;--mut:#637068;--line:#e3e8e5;--bg:#f4f6f5}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme]{color-scheme:light}
+button{-webkit-appearance:none;appearance:none;color:inherit;background-color:transparent}
+input,select,textarea{color:inherit;-webkit-text-fill-color:currentColor}
+a:has(>div),a:has(>img),a:has(>h3){display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1240px;margin:0 auto;padding:0 14px}
+button,input,select{font:inherit;font-size:16px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.1}
+.dm{background:#111;color:#fff;font-size:13px;text-align:center;padding:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dm">Site de démonstration · enseigne fictive · réalisé par Digital Motion</div>
+
+<style>
+.tb{background:var(--p2);color:#d4efe5;font-size:13px}
+.tb .w{display:flex;gap:22px;padding-block:7px;overflow-x:auto;white-space:nowrap}
+.tb b{color:var(--a)}
+.hd{background:var(--p);color:#fff;position:sticky;top:0;z-index:9}
+.hd .w{display:flex;align-items:center;gap:18px;padding-block:12px}
+.logo{font:800 28px/1 Manrope;letter-spacing:-1px}.logo i{color:var(--a);font-style:normal}
+.s{flex:1;display:flex;background:#fff;border-radius:8px;overflow:hidden}
+.s input{flex:1;border:0;padding:12px 14px;color:var(--ink)}
+.s button{border:0;background:var(--a);color:var(--ink);font-weight:800;padding:0 18px;cursor:pointer}
+.ha{display:flex;gap:16px;font-weight:600;font-size:14px;white-space:nowrap}
+.ha b{background:var(--a);color:var(--ink);border-radius:10px;padding:0 7px;margin-left:3px}
+@media(max-width:760px){.hd .w{flex-wrap:wrap}.s{order:3;flex-basis:100%}}
+.mb{background:#fff;border-bottom:1px solid var(--line)}
+.mb .w{display:flex;gap:4px;overflow-x:auto}
+.mb a{padding:12px 12px;font-weight:700;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+.mb a:hover{border-color:var(--p);color:var(--p)}
+.mb a.promo{color:#dc2626}
+.tb span,.mb a{flex:none}
+</style>
+<div class="tb"><div class="w"><span><b>Livraison gratuite</b> dès 500 DH</span><span><b>Retrait en 2 h</b> dans nos 14 magasins</span><span><b>Payez en 12 fois</b> sans frais</span><span><b>Installation</b> à domicile</span></div></div>
+<header class="hd"><div class="w"><a class="logo" href="#">volt<i>ix</i></a><form class="s" id="sf"><input id="q" placeholder="Smartphone, TV 55 pouces, lave-linge…" aria-label="Rechercher"><button>OK</button></form><div class="ha"><a href="#stores">Magasins</a><a href="#">Compte</a><a href="#">Panier<b id="cc">0</b></a></div></div></header>
+<nav class="mb"><div class="w"><a href="#" class="promo">Promos</a><a href="#">Téléphonie</a><a href="#">Informatique</a><a href="#">TV & son</a><a href="#">Électroménager</a><a href="#">Climatisation</a><a href="#">Gaming</a><a href="#">Photo</a><a href="#">Maison connectée</a><a href="#">Accessoires</a></div></nav>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.ban{border-radius:12px;overflow:hidden;position:relative;color:#fff;min-height:320px;display:flex;align-items:end}
+.ban img{position:absolute;inset:0}
+.ban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,95,70,.95) 30%,rgba(6,95,70,.1));z-index:1}
+.ban div{position:relative;z-index:2;padding:28px;max-width:460px}
+.ban h1{font-size:clamp(28px,3.6vw,44px)}
+.ban .pr{display:inline-block;background:var(--a);color:var(--ink);font-weight:800;padding:6px 12px;border-radius:6px;margin:12px 0}
+.sides{display:grid;gap:12px}
+.sb{border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;min-height:150px}
+.sb b{font-size:20px}
+.sb.y{background:var(--a)}.sb.d{background:var(--ink);color:#fff}
+@media(max-width:800px){.top{grid-template-columns:1fr}.sides{grid-template-columns:1fr 1fr}}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:22px}
+.tiles a{background:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:700;font-size:14px}
+.tiles .ti{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;margin-bottom:8px}.tiles b{display:block}.tiles small{color:var(--mut);font-weight:500;font-size:12px}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<div class="w top"><div class="ban"><img src="img/laptop.jpg" alt="Ordinateur portable sur un bureau"><div><span>BONS PLANS DE LA SEMAINE</span><h1>Les bons plans laptops dès 3 990 DH</h1><span class="pr">ou 333 DH / mois sur 12 mois</span><br><a class="btn" style="background:var(--a);color:var(--ink)" href="#best">Voir les offres</a></div></div><div class="sides"><a class="sb y" href="#"><b>Climatiseurs : pose offerte</b>Avant le 31 décembre</a><a class="sb d" href="#"><b>Reprise : votre ancien smartphone vaut de l'argent</b>Jusqu'à 1 500 DH</a></div></div>
+<div class="w tiles" id="tiles"></div>
+
+<style>
+.sec{margin-top:28px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sh h2{font-size:24px}
+.shop{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+.fl{background:#fff;border-radius:12px;padding:16px;align-self:start}
+.fl h3{font-size:15px;margin:12px 0 8px}.fl h3:first-child{margin-top:0}
+.fl label{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
+.fl input[type=checkbox]{width:18px;height:18px;accent-color:var(--p)}
+.fl input[type=range]{width:100%;accent-color:var(--p)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:5px;position:relative}
+.pc .im{aspect-ratio:4/3;border-radius:8px;overflow:hidden;margin-bottom:6px}
+.pc .br{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.3px}
+.pc h3{font-size:15px;font-weight:600;min-height:40px}
+.pc .spec{font-size:13px;color:var(--mut)}
+.pc .pr{font-size:21px;font-weight:800}
+.pc .old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-left:6px;font-weight:500}
+.pc .mo{background:#ecfdf5;color:var(--p2);font-weight:700;font-size:13px;border-radius:6px;padding:4px 8px;align-self:start}
+.pc .stk{font-size:13px;color:var(--p)}.pc .stk::before{content:"● "}
+.pc .off{position:absolute;top:14px;left:14px;background:#dc2626;color:#fff;font-weight:800;font-size:13px;padding:3px 8px;border-radius:5px}
+.pc .btn{margin-top:auto}
+@media(max-width:1000px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shop{grid-template-columns:1fr}}
+@media(max-width:460px){.pg{grid-template-columns:1fr}}
+</style>
+<section class="w sec" id="best"><div class="sh"><h2>Meilleures ventes</h2><span style="color:var(--mut);font-size:13px">Produits, marques et prix d'exemple</span></div>
+<div class="shop"><aside class="fl"><h3>Catégorie</h3><div id="fc"></div><h3>Marque</h3><div id="fb"></div><h3>Prix max : <span id="pv">20 000</span> DH</h3><input type="range" id="pmax" min="500" max="20000" step="500" value="20000" aria-label="Prix maximum"><h3>Disponibilité</h3><label><input type="checkbox" id="stock"> Retrait en magasin aujourd'hui</label></aside><div class="pg" id="pg"></div></div></section>
+
+<style>
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.serv div{background:#fff;border-radius:12px;padding:18px}
+.serv b{display:block;font-size:16px;margin-bottom:4px;color:var(--p2)}
+@media(max-width:800px){.serv{grid-template-columns:1fr 1fr}}
+.stores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:#fff;border-radius:12px;overflow:hidden}
+.stores .im{min-height:280px}
+.stores>div{padding:22px}
+.stores select{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.st b{display:block;font-size:17px}
+@media(max-width:800px){.stores{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#aab8b1;margin-top:34px;padding-block:30px;font-size:14px}
+footer .c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}footer h4{color:#fff;margin:0 0 8px}footer a{display:block;padding:3px 0}
+@media(max-width:700px){footer .c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+</style>
+<section class="w sec"><div class="serv"><div><b>Garantie 2 ans</b>Sur tous les produits, extension possible à 5 ans.</div><div><b>Retrait en 2 h</b>Commandez en ligne, récupérez en magasin.</div><div><b>Paiement en 12 fois</b>Sans frais dès 1 500 DH d'achat.</div><div><b>Installation</b>TV, clim et électroménager posés chez vous.</div></div></section>
+<section class="w sec" id="stores"><div class="stores"><div class="im"><img src="img/shop_pay.jpg" alt="Caisse d'un magasin"></div><div><h2>Trouvez votre magasin</h2><select id="city" aria-label="Choisir une ville"><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Kénitra</option></select><div class="st" id="st"></div></div></div></section>
+<footer><div class="w c"><div><b style="color:#fff;font-size:22px">voltix</b><p>Enseigne fictive pour démonstration.</p></div><div><h4>Univers</h4><a href="#">Téléphonie</a><a href="#">Informatique</a><a href="#">Électroménager</a></div><div><h4>Services</h4><a href="#">Paiement en plusieurs fois</a><a href="#">Garantie</a><a href="#">SAV</a></div><div><h4>Voltix</h4><a href="#">Nos magasins</a><a href="#">Carrières</a><a href="#">Contact</a></div></div><p data-dm-copy style="clear:both;margin:28px auto 0;padding:16px 20px 0;max-width:1200px;font-size:13px;line-height:1.5;text-align:center;opacity:.8;border-top:1px solid rgba(127,127,127,.25)">© 2026 Digital Motion</p></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+$('tiles').innerHTML=[["Téléphonie","gadgets","Smartphones, montres"],["Informatique","laptop","PC, accessoires"],["Audio","gadgets","Casques, enceintes"],["Bureau","office","Écrans, mobilier"],["Maison","apt2","Électroménager"],["Gaming","laptop","PC gamer, consoles"]].map(t=>`<a href="#"><span class="ti"><img src="img/${t[1]}.jpg" alt=""></span><b>${t[0]}</b><small>${t[2]}</small></a>`).join('');
+const P=[["Ordinateur portable 15,6\" i7, 16 Go, SSD 512 Go","NOVATEK","Informatique","laptop",7490,8990,1],["Casque sans fil à réduction de bruit","SONARA","Audio","gadgets",1290,1690,1],["Pack bureau : laptop 14\" + souris","NOVATEK","Informatique","laptop",4990,5490,0],["Montre connectée sport GPS","KAIRO","Téléphonie","gadgets",990,1290,1],["Smartphone 6,7\" 256 Go","KAIRO","Téléphonie","gadgets",4290,4990,1],["Barre de son 2.1 Bluetooth","SONARA","Audio","gadgets",1890,2390,0]];
+const cats=[...new Set(P.map(p=>p[2]))],brands=[...new Set(P.map(p=>p[1]))];
+$('fc').innerHTML=cats.map((c,i)=>`<label><input type="checkbox" id="c${i}" value="${c}"> ${c}</label>`).join('');
+$('fb').innerHTML=brands.map((b,i)=>`<label><input type="checkbox" id="b${i}" value="${b}"> ${b}</label>`).join('');
+const sel=s=>[...document.querySelectorAll(s+' input:checked')].map(x=>x.value);
+const draw=()=>{const c=sel('#fc'),b=sel('#fb'),m=+$('pmax').value,q=$('q').value.toLowerCase();$('pv').textContent=m.toLocaleString('fr-FR');
+const r=P.filter(p=>(!c.length||c.includes(p[2]))&&(!b.length||b.includes(p[1]))&&p[4]<=m&&(!$('stock').checked||p[6])&&(!q||p[0].toLowerCase().includes(q)));
+$('pg').innerHTML=r.length?r.map(p=>`<div class="pc"><span class="off">-${Math.round(100-p[4]/p[5]*100)}%</span><div class="im"><img src="img/${p[3]}.jpg" alt=""></div><span class="br">${p[1]}</span><h3>${p[0]}</h3><span class="pr">${p[4].toLocaleString('fr-FR')} DH<span class="old">${p[5].toLocaleString('fr-FR')} DH</span></span><span class="mo">ou ${Math.ceil(p[4]/12)} DH / mois × 12</span><span class="stk">${p[6]?'En stock · retrait aujourd\'hui':'Livraison sous 48 h'}</span><button class="btn add" data-n="${p[0]}">Ajouter au panier</button></div>`).join(''):'<p>Aucun produit pour ces filtres.</p>'};
+document.querySelector('.fl').addEventListener('input',draw);
+$('sf').addEventListener('submit',e=>{e.preventDefault();draw();$('best').scrollIntoView({behavior:'smooth'})});
+let n=0;const t=$('toast');document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;$('cc').textContent=++n;t.textContent=b.dataset.n+' ajouté';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)});
+const S={Casablanca:[["Voltix Maârif","Bd Al Massira · 9h–21h"],["Voltix Ain Sebaâ","Centre commercial · 10h–22h"]],Rabat:[["Voltix Agdal","Av. de France · 9h–21h"]],Marrakech:[["Voltix Guéliz","Av. Mohammed V · 9h–21h"]],Kénitra:[["Voltix Centre","Av. Mohammed Diouri · 9h–20h"]]};
+const ds=()=>{$('st').innerHTML=S[$('city').value].map(s=>`<p><b>${s[0]}</b>${s[1]} · adresse d'exemple</p>`).join('')};$('city').addEventListener('input',ds);ds();
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
